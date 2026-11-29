@@ -22,3 +22,5 @@ position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_3wyvl")
 
 [node name="flash" type="Timer" parent="." unique_id=1786703987]
+wait_time = 0.1
+one_shot = true

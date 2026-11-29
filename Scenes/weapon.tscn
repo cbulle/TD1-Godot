@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bu8yfc6a6q73i"]
+
+[ext_resource type="Script" uid="uid://di7c15d4ojrox" path="res://Scripts/weapon.gd" id="1"]
+[ext_resource type="AudioStream" path="res://Effects/Sounds/sfx_laser.tres" id="2"]
+[ext_resource type="PackedScene" uid="uid://dj4onxjx55pfm" path="res://Scenes/bullet.tscn" id="2_l036s"]
+[ext_resource type="PackedScene" path="res://Scenes/muzzle_flash.tscn" id="3_7imee"]
+
+[node name="Weapon" type="Node2D" unique_id=389890798]
+script = ExtResource("1")
+bullet_scene = ExtResource("2_l036s")
+time_between_shots = 0.6
+muzzle_flash_scene = ExtResource("3_7imee")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=958537606]
+stream = ExtResource("2")
+volume_db = -8.0

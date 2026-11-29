@@ -1,5 +1,4 @@
 class_name Bullet
-
 extends Area2D
 
 @export var speed: float = 900.0
@@ -8,7 +7,7 @@ extends Area2D
 
 func _physics_process(delta: float) -> void:
 	position += Vector2.UP.rotated(rotation) * speed * delta
-	if abs(position.y) < -1000.0:
+	if position.y < -1000.0:
 		queue_free()
 
 func _on_area_entered(area: Area2D) -> void:

@@ -21,6 +21,7 @@ texture = ExtResource("1_7k104")
 shape = SubResource("RectangleShape2D_i3pqv")
 
 [node name="flash" type="Timer" parent="." unique_id=1379931047]
+wait_time = 0.1
 one_shot = true
 
 [node name="enemy_zigzag" parent="." unique_id=510390100 instance=ExtResource("4_287tu")]

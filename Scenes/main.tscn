@@ -24,6 +24,7 @@ region_rect = Rect2(0, 0, 320, 1280)
 
 [node name="Enemy_spawner" parent="." unique_id=1490907345 instance=ExtResource("1_1bvp3")]
 position = Vector2(0, -844)
+enemy_scene = ExtResource("1_1bvp3")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1228620746]
 limit_left = -360

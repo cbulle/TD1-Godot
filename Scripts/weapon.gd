@@ -1,5 +1,4 @@
 class_name Weapon
-
 extends Node2D
 
 @export var bullet_scene: PackedScene
@@ -12,7 +11,7 @@ var cooldown: float = 0.0
 @onready var sound: AudioStreamPlayer2D = $Shoot
 
 func _ready() -> void:
-	cooldown = time_between_shots
+	cooldown = 0.0
 
 func _process(delta: float) -> void:
 	cooldown -= delta

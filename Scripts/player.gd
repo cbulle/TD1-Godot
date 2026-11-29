@@ -14,11 +14,13 @@ extends Area2D
 @onready var invincible_timer: Timer = $InvincibleTimer
 
 var velocity: Vector2 = Vector2.ZERO
-var current_pv: int = pv 
+var current_pv: int
 var is_invincible: bool = false
+var blink_tween: Tween
 
 func _ready() -> void:
-	if invincible_timer:
+	current_pv = pv
+	if invincible_timer and not invincible_timer.timeout.is_connected(_on_invincible_timer_timeout):
 		invincible_timer.timeout.connect(_on_invincible_timer_timeout)
 
 func _physics_process(delta: float) -> void:
@@ -40,41 +42,47 @@ func read_direction() -> Vector2:
 	return direction
 
 func take_damage(damage: int) -> void:
-	if is_invincible or (invincible_timer and invincible_timer.time_left > 0.0):
+	if is_invincible:
 		return
-	
+
 	is_invincible = true
 	if invincible_timer:
 		invincible_timer.start()
-	
-	var blink_tween: Tween = get_tree().create_tween()
-	blink_tween.tween_property(sprite, "modulate:a", 0.4, 0.25)
-	blink_tween.tween_property(sprite, "modulate:a", 1.0, 0.1)
+
+	if blink_tween and blink_tween.is_running():
+		blink_tween.kill()
+
+	blink_tween = create_tween()
+	blink_tween.tween_property(sprite, "modulate:a", 0.4, 0.12)
+	blink_tween.tween_property(sprite, "modulate:a", 1.0, 0.12)
 	blink_tween.set_loops(5)
-	blink_tween.play()
-	
+
 	current_pv -= damage
-	GameManager.player_life_changed.emit(current_pv)
+	GameManager.notify_player_life_changed(current_pv)
 	GameManager.hitstop(0.2)
-	
+
 	if hurt_sound:
 		hurt_sound.play()
-	
+
 	var camera: Camera2D = get_viewport().get_camera_2d()
 	if camera and camera.has_method("add_trauma"):
 		camera.add_trauma(0.6)
-	
+
 	if current_pv <= 0:
+		if blink_tween and blink_tween.is_running():
+			blink_tween.kill()
 		if explosion_fx:
 			var explosion: Node2D = explosion_fx.instantiate()
 			explosion.global_position = global_position
 			explosion.scale = Vector2.ONE * 2.0
 			get_tree().current_scene.add_child(explosion)
-		
+
 		visible = false
 		GameManager.trigger_game_over()
 
 func _on_invincible_timer_timeout() -> void:
 	is_invincible = false
+	if blink_tween and blink_tween.is_running():
+		blink_tween.kill()
 	if sprite:
 		sprite.modulate.a = 1.0
