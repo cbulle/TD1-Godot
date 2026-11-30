@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cw1ual4ox2qbe" path="res://Scripts/enemy.gd" id="1_4gyqm"]
 [ext_resource type="Texture2D" uid="uid://ca513f5s5u4ji" path="res://KennyAssets/SpaceShooterRedux/Enemies/enemyRed1.png" id="1_7k104"]
 [ext_resource type="PackedScene" path="res://Effects/explosion.tscn" id="2_qi2p4"]
+[ext_resource type="FontFile" uid="uid://kebcj1dqllk2" path="res://KennyAssets/SpaceShooterRedux/Bonus/kenvector_future.ttf" id="3_0830c"]
+[ext_resource type="PackedScene" path="res://Effects/debris.tscn" id="3_ghaa6"]
 [ext_resource type="PackedScene" uid="uid://byi8lqvbq1bub" path="res://Scenes/enemy_zigzag.tscn" id="4_287tu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
@@ -13,6 +15,8 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_4gyqm")
 explosion_scene = ExtResource("2_qi2p4")
+debris_scene = ExtResource("3_ghaa6")
+score_font = ExtResource("3_0830c")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=282438886]
 texture = ExtResource("1_7k104")

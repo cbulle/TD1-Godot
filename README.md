@@ -514,17 +514,19 @@ Piochez librement. Plus vous montez, plus ça rapporte. Remplissez la colonne **
 | 🥈 | Screen shake par trauma | 2.1 | done |
 | 🥈 | Hitstop | 2.1 | done |
 | 🥈 | Débris (permanence) | 2.2 |  |
-| 🥈 | Invincibilité qui clignote | 2.2 |  |
-| 🥈 | Pop d'apparition, squash & stretch | 2.3 |  |
-| 🥇 | Ralenti de game over, panneau qui rebondit | 2.3 |  |
-| 🥇 | Recul du vaisseau à chaque tir (le sprite recule puis revient) | Libre |  |
-| 🥇 | Score flottant (« +100 ») qui monte et disparaît à la position de l'ennemi | Libre |  |
-| 🥇 | Traînée derrière les tirs (`Line2D` ou particules) | Libre |  |
+| 🥈 | Invincibilité qui clignote | 2.2 | done |
+| 🥈 | Pop d'apparition, squash & stretch | 2.3 | done |
+| 🥇 | Ralenti de game over, panneau qui rebondit | 2.3 | done |
+| 🥇 | Recul du vaisseau à chaque tir (le sprite recule puis revient) | Libre | done |
+| 🥇 | Score flottant (« +100 ») qui monte et disparaît à la position de l'ennemi | Libre | done |
+| 🥇 | Traînée derrière les tirs (`Line2D` ou particules) | Libre | done |
 | 🥇 | Shake plus doux avec `FastNoiseLite` au lieu de `randf_range` | Libre |  |
-| 🥇 | Le fond défile plus vite quand la difficulté monte | Libre |  |
+| 🥇 | Le fond défile plus vite quand la difficulté monte | Libre | done |
 | 🥇 | Vibration dosée selon l'événement (tir, coup, mort) | Libre |  |
-|  | Déplacement vertical  | Libre | done |
-
+|  | Déplacement vertical  |  | done |
+|  | Le nombre d'armes qui augmente quand la difficulté monte |  | done |
+|  | La vitesse d'apparitions des nouveaux ennemis qui augmente quand la difficulté monte |  | done |
+|  | PV flottant (-1 +vaisseau) qui monte et disparaît quand on perd une vie|  | done |
 
 </div>
 

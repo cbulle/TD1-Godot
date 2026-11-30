@@ -7,11 +7,17 @@ extends Node2D
 @export var muzzle_flash_scene: PackedScene
 
 var cooldown: float = 0.0
+var player: Player
 
 @onready var sound: AudioStreamPlayer2D = $Shoot
 
 func _ready() -> void:
 	cooldown = 0.0
+	# Remonte les parents jusqu'à trouver le Player
+	var node: Node = get_parent()
+	while node and not node is Player:
+		node = node.get_parent()
+	player = node as Player
 
 func _process(delta: float) -> void:
 	cooldown -= delta
@@ -27,3 +33,5 @@ func shoot() -> void:
 	sound.play()
 	if muzzle_flash_scene:
 		add_child(muzzle_flash_scene.instantiate())
+	if player:
+		player.apply_recoil()

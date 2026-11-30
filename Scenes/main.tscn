@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dxiduvvvcf4m5"]
 
 [ext_resource type="PackedScene" uid="uid://buml642e7ndda" path="res://Scenes/enemy_spawner.tscn" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://dx6a04gw0q46x" path="res://Scripts/main.gd" id="1_6bp64"]
 [ext_resource type="PackedScene" uid="uid://b2g8qumxcrai4" path="res://Scenes/enemy.tscn" id="1_h2yge"]
 [ext_resource type="Texture2D" uid="uid://dtnl7mrf7dbqe" path="res://KennyAssets/SpaceShooterRedux/Backgrounds/purple.png" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://ctvxkerqdxsg0" path="res://Scenes/player.tscn" id="2_0xm2m"]
@@ -8,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bb830e54nxi8f" path="res://Scenes/hud.tscn" id="5_kry3j"]
 
 [node name="Main" type="Node2D" unique_id=727582738]
+script = ExtResource("1_6bp64")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1407352489]
 repeat_size = Vector2(256, 256)

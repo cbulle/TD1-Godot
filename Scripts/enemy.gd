@@ -8,6 +8,7 @@ extends Area2D
 @export var explosion_scene: PackedScene
 @export var debris_scene: PackedScene
 @export var score: int = 10
+@export var score_font: Font
 
 var scale_tween: Tween
 var current_pv: int
@@ -71,7 +72,32 @@ func die(killed_by_player: bool) -> void:
 
 	if killed_by_player:
 		GameManager.add_score(score)
+		_spawn_floating_score()
 	queue_free()
+
+func _spawn_floating_score() -> void:
+	var label: Label = Label.new()
+	label.text = "+%d" % score
+	label.z_index = 100
+	if score_font:
+		label.add_theme_font_override("font", score_font)
+	label.add_theme_font_size_override("font_size", 28)
+	label.add_theme_color_override("font_color", Color.WHITE if score <= 10 else Color(1.0, 0.75, 0.15))
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 6)
+	get_tree().current_scene.add_child(label)
+
+	label.reset_size()
+	label.pivot_offset = label.size / 2.0
+	label.global_position = global_position - label.size / 2.0
+	label.scale = Vector2(0.5, 0.5)
+
+	# Le texte pop, monte, puis disparaît
+	var tween: Tween = label.create_tween().set_parallel(true)
+	tween.tween_property(label, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "position:y", label.position.y - 80.0, 0.9).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "modulate:a", 0.0, 0.5).set_delay(0.4)
+	tween.chain().tween_callback(label.queue_free)
 
 func _on_area_entered(area: Area2D) -> void:
 	if is_dead:
