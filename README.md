@@ -513,7 +513,7 @@ Piochez librement. Plus vous montez, plus ça rapporte. Remplissez la colonne **
 | 🥉 | Score qui punch, flash rouge au dégât | 1.5 | done |
 | 🥈 | Screen shake par trauma | 2.1 | done |
 | 🥈 | Hitstop | 2.1 | done |
-| 🥈 | Débris (permanence) | 2.2 |  |
+| 🥈 | Débris (permanence) | 2.2 | done |
 | 🥈 | Invincibilité qui clignote | 2.2 | done |
 | 🥈 | Pop d'apparition, squash & stretch | 2.3 | done |
 | 🥇 | Ralenti de game over, panneau qui rebondit | 2.3 | done |
