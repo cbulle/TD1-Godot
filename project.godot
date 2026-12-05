@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="2D Space Shooter"
-run/main_scene="uid://dxiduvvvcf4m5"
+run/main_scene="uid://iw8edx81le6l"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

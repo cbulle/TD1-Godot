@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ctvxkerqdxsg0" path="res://Scenes/player.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://b3dxkfhxs8yeb" path="res://Scripts/camera_shake.gd" id="2_21xkr"]
 [ext_resource type="PackedScene" uid="uid://bb830e54nxi8f" path="res://Scenes/hud.tscn" id="5_kry3j"]
+[ext_resource type="PackedScene" uid="uid://cw36r4lndk3y1" path="res://Scenes/bonus.tscn" id="8_344ge"]
 
 [node name="Main" type="Node2D" unique_id=727582738]
 script = ExtResource("1_6bp64")
@@ -41,3 +42,5 @@ position = Vector2(0, 480)
 [node name="Enemy" parent="." unique_id=516288857 instance=ExtResource("1_h2yge")]
 
 [node name="HUD" parent="." unique_id=388750205 instance=ExtResource("5_kry3j")]
+
+[node name="Bonus" parent="." unique_id=302045552 instance=ExtResource("8_344ge")]

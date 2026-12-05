@@ -18,7 +18,7 @@ script = ExtResource("1_onrkg")
 explosion_fx = ExtResource("2_8erm5")
 weapon_scene = ExtResource("2_x3wgy")
 recoil_distance = 11.0
-recoil_duration = 1.0
+recoil_duration = 0.1
 pv_texture = ExtResource("4_f1ek2")
 damage_font = ExtResource("3_3smsa")
 

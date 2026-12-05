@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" path="res://Effects/explosion.tscn" id="2_qi2p4"]
 [ext_resource type="FontFile" uid="uid://kebcj1dqllk2" path="res://KennyAssets/SpaceShooterRedux/Bonus/kenvector_future.ttf" id="3_0830c"]
 [ext_resource type="PackedScene" path="res://Effects/debris.tscn" id="3_ghaa6"]
-[ext_resource type="PackedScene" uid="uid://byi8lqvbq1bub" path="res://Scenes/enemy_zigzag.tscn" id="4_287tu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
 size = Vector2(92.375, 83.75)
@@ -27,8 +26,6 @@ shape = SubResource("RectangleShape2D_i3pqv")
 [node name="flash" type="Timer" parent="." unique_id=1379931047]
 wait_time = 0.1
 one_shot = true
-
-[node name="enemy_zigzag" parent="." unique_id=510390100 instance=ExtResource("4_287tu")]
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="timeout" from="flash" to="." method="_on_flash_timeout"]

@@ -13,7 +13,6 @@ var player: Player
 
 func _ready() -> void:
 	cooldown = 0.0
-	# Remonte les parents jusqu'à trouver le Player
 	var node: Node = get_parent()
 	while node and not node is Player:
 		node = node.get_parent()
@@ -23,7 +22,8 @@ func _process(delta: float) -> void:
 	cooldown -= delta
 	if cooldown <= 0.0:
 		shoot()
-		cooldown = time_between_shots
+		var rate: float = player.fire_rate_multiplier if player else 1.0
+		cooldown = time_between_shots / rate
 
 func shoot() -> void:
 	var bullet: Bullet = bullet_scene.instantiate()
@@ -35,3 +35,4 @@ func shoot() -> void:
 		add_child(muzzle_flash_scene.instantiate())
 	if player:
 		player.apply_recoil()
+	GameManager.vibrate(GameManager.Haptic.SHOOT)

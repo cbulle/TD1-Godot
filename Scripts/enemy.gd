@@ -72,6 +72,8 @@ func die(killed_by_player: bool) -> void:
 
 	if killed_by_player:
 		GameManager.add_score(score)
+		GameManager.vibrate(GameManager.Haptic.KILL)
+		GameManager.enemy_killed.emit(global_position)
 		_spawn_floating_score()
 	queue_free()
 
@@ -92,7 +94,6 @@ func _spawn_floating_score() -> void:
 	label.global_position = global_position - label.size / 2.0
 	label.scale = Vector2(0.5, 0.5)
 
-	# Le texte pop, monte, puis disparaît
 	var tween: Tween = label.create_tween().set_parallel(true)
 	tween.tween_property(label, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(label, "position:y", label.position.y - 80.0, 0.9).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

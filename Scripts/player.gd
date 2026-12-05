@@ -7,6 +7,8 @@ const WEAPON_LAYOUTS: Array = [
 	[Vector2(-32, -24), Vector2(0, -38), Vector2(32, -24)],
 ]
 
+const SHIELD_COLOR: Color = Color(0.5, 0.85, 1.0)
+
 @export var speed: float = 600.0
 @export var acceleration: float = 4000.0
 @export var max_rotation: float = 15.0
@@ -19,6 +21,7 @@ const WEAPON_LAYOUTS: Array = [
 @export var recoil_duration: float = 0.08
 @export var pv_texture: Texture2D
 @export var damage_font: Font
+@export var rapid_fire_multiplier: float = 2.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var hurt_sound: AudioStreamPlayer2D = $HurtSound
@@ -32,6 +35,9 @@ var base_sprite_position: Vector2
 var base_sprite_scale: Vector2
 var recoil_tween: Tween
 var weapons: Array[Weapon] = []
+var shield_time: float = 0.0
+var rapid_time: float = 0.0
+var fire_rate_multiplier: float = 1.0
 
 func _ready() -> void:
 	base_sprite_position = sprite.position
@@ -60,19 +66,44 @@ func _update_weapons(count: int) -> void:
 			scene = load(weapons[0].scene_file_path)
 		var new_weapon: Weapon = scene.instantiate()
 		add_child(new_weapon)
-		new_weapon.cooldown = weapons[0].cooldown  
+		new_weapon.cooldown = weapons[0].cooldown
 		weapons.append(new_weapon)
 	var layout: Array = WEAPON_LAYOUTS[count - 1]
 	for i: int in weapons.size():
 		weapons[i].position = layout[i]
 
 func _physics_process(delta: float) -> void:
+	_update_bonus_timers(delta)
 	var target_velocity: Vector2 = read_direction() * speed
 	velocity = velocity.move_toward(target_velocity, acceleration * delta)
 	position += velocity * delta
 	position.x = clamp(position.x, -x_limit, x_limit)
 	position.y = clamp(position.y, y_limit / 3.0, y_limit)
 	sprite.rotation = deg_to_rad(max_rotation) * velocity.x / speed
+
+func _update_bonus_timers(delta: float) -> void:
+	if shield_time > 0.0:
+		shield_time -= delta
+		if shield_time <= 0.0:
+			sprite.self_modulate = Color.WHITE
+		elif shield_time < 1.5:
+			sprite.self_modulate = SHIELD_COLOR if int(shield_time * 8.0) % 2 == 0 else Color.WHITE
+	if rapid_time > 0.0:
+		rapid_time -= delta
+		if rapid_time <= 0.0:
+			fire_rate_multiplier = 1.0
+
+func heal(amount: int) -> void:
+	current_pv = mini(current_pv + amount, pv)
+	GameManager.notify_player_life_changed(current_pv)
+
+func activate_shield(duration: float) -> void:
+	shield_time = maxf(shield_time, duration)
+	sprite.self_modulate = SHIELD_COLOR
+
+func activate_rapid_fire(duration: float) -> void:
+	rapid_time = maxf(rapid_time, duration)
+	fire_rate_multiplier = rapid_fire_multiplier
 
 func read_direction() -> Vector2:
 	var direction: Vector2 = Vector2.ZERO
@@ -85,7 +116,7 @@ func read_direction() -> Vector2:
 	return direction
 
 func take_damage(damage: int) -> void:
-	if is_invincible:
+	if is_invincible or shield_time > 0.0:
 		return
 
 	is_invincible = true
@@ -104,6 +135,11 @@ func take_damage(damage: int) -> void:
 	GameManager.notify_player_life_changed(current_pv)
 	GameManager.hitstop(0.2)
 	_spawn_floating_damage(damage)
+
+	if current_pv > 0:
+		GameManager.vibrate(GameManager.Haptic.HIT)
+	else:
+		GameManager.vibrate(GameManager.Haptic.DEATH)
 
 	if hurt_sound:
 		hurt_sound.play()
@@ -153,7 +189,6 @@ func _spawn_floating_damage(damage: int) -> void:
 	box.global_position = global_position + Vector2(-box.size.x / 2.0, -70.0)
 	box.scale = Vector2(0.5, 0.5)
 
-	# Le texte pop, monte, puis disparaît
 	var tween: Tween = box.create_tween().set_parallel(true)
 	tween.tween_property(box, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(box, "position:y", box.position.y - 70.0, 0.9).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

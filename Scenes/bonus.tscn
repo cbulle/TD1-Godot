@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cw36r4lndk3y1"]
+
+[ext_resource type="Script" uid="uid://bgtk2qflhujye" path="res://Scripts/bonus.gd" id="1_vtjrj"]
+[ext_resource type="Texture2D" uid="uid://bp15nvo7hjehl" path="res://KennyAssets/SpaceShooterRedux/playerShip2_blue.png" id="2_7t8np"]
+[ext_resource type="Texture2D" uid="uid://rkq1bf8pnre6" path="res://KennyAssets/SpaceShooterRedux/Power-ups/shield_silver.png" id="3_jxfsn"]
+[ext_resource type="Texture2D" uid="uid://bnnr0lnncsiuy" path="res://KennyAssets/SpaceShooterRedux/Power-ups/bolt_gold.png" id="4_5erib"]
+[ext_resource type="FontFile" uid="uid://b3j7o4edhsp11" path="res://KennyAssets/SpaceShooterRedux/Bonus/kenvector_future_thin.ttf" id="5_quk14"]
+
+[node name="Bonus" type="Area2D" unique_id=302045552]
+script = ExtResource("1_vtjrj")
+heal_texture = ExtResource("2_7t8np")
+shield_texture = ExtResource("3_jxfsn")
+rapid_fire_texture = ExtResource("4_5erib")
+text_font = ExtResource("5_quk14")

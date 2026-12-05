@@ -520,13 +520,17 @@ Piochez librement. Plus vous montez, plus ça rapporte. Remplissez la colonne **
 | 🥇 | Recul du vaisseau à chaque tir (le sprite recule puis revient) | Libre | done |
 | 🥇 | Score flottant (« +100 ») qui monte et disparaît à la position de l'ennemi | Libre | done |
 | 🥇 | Traînée derrière les tirs (`Line2D` ou particules) | Libre | done |
-| 🥇 | Shake plus doux avec `FastNoiseLite` au lieu de `randf_range` | Libre |  |
+| 🥇 | Shake plus doux avec `FastNoiseLite` au lieu de `randf_range` | Libre | done |
 | 🥇 | Le fond défile plus vite quand la difficulté monte | Libre | done |
-| 🥇 | Vibration dosée selon l'événement (tir, coup, mort) | Libre |  |
+| 🥇 | Vibration dosée selon l'événement (tir, coup, mort) | Libre | done |
 |  | Déplacement vertical  |  | done |
 |  | Le nombre d'armes qui augmente quand la difficulté monte |  | done |
 |  | La vitesse d'apparitions des nouveaux ennemis qui augmente quand la difficulté monte |  | done |
 |  | PV flottant (-1 +vaisseau) qui monte et disparaît quand on perd une vie|  | done |
+|  | Annonce de palier ("NIVEAU MOYEN !") qui pop avec un shake |  | done |
+|  | Bonus à ramasser (soin, bouclier, tir rapide) lâchés par les ennemis |  | done |
+|  | Écran titre avec Jouer et Quitter |  | done
+|  | Menu pause (Reprendre, Menu, Quitter) avec bouton II et touche Échap |  | done |
 
 </div>
 
