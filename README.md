@@ -527,7 +527,7 @@ Piochez librement. Plus vous montez, plus ça rapporte. Remplissez la colonne **
 |  | Le nombre d'armes qui augmente quand la difficulté monte |  | done |
 |  | La vitesse d'apparitions des nouveaux ennemis qui augmente quand la difficulté monte |  | done |
 |  | PV flottant (-1 +vaisseau) qui monte et disparaît quand on perd une vie|  | done |
-|  | Annonce de palier ("NIVEAU MOYEN !") qui pop avec un shake |  | done |
+|  | Annonce de palier (ex "NIVEAU MOYEN !") qui pop avec un shake |  | done |
 |  | Bonus à ramasser (soin, bouclier, tir rapide) lâchés par les ennemis |  | done |
 |  | Écran titre avec Jouer et Quitter |  | done
 |  | Menu pause (Reprendre, Menu, Quitter) avec bouton II et touche Échap |  | done |

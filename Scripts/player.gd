@@ -16,7 +16,6 @@ const SHIELD_COLOR: Color = Color(0.5, 0.85, 1.0)
 @export var y_limit: float = 640.0
 @export var pv: int = 3
 @export var explosion_fx: PackedScene
-@export var weapon_scene: PackedScene
 @export var recoil_distance: float = 8.0
 @export var recoil_duration: float = 0.08
 @export var pv_texture: Texture2D
@@ -61,10 +60,7 @@ func _on_difficulty_changed(_level: int) -> void:
 func _update_weapons(count: int) -> void:
 	count = clampi(count, 1, WEAPON_LAYOUTS.size())
 	while weapons.size() < count:
-		var scene: PackedScene = weapon_scene
-		if scene == null:
-			scene = load(weapons[0].scene_file_path)
-		var new_weapon: Weapon = scene.instantiate()
+		var new_weapon: Weapon = weapons[0].duplicate() as Weapon
 		add_child(new_weapon)
 		new_weapon.cooldown = weapons[0].cooldown
 		weapons.append(new_weapon)
