@@ -507,30 +507,30 @@ Piochez librement. Plus vous montez, plus ça rapporte. Remplissez la colonne **
 
 | | Effet | Vu en | Fait |
 |---|---|---|:---:|
-| 🥉 | Flash blanc à l'impact | 1.4 | done |
-| 🥉 | Son de tir avec pitch aléatoire | 1.3 | done |
-| 🥉 | Explosion et étincelles d'impact | 1.4 | done |
-| 🥉 | Score qui punch, flash rouge au dégât | 1.5 | done |
-| 🥈 | Screen shake par trauma | 2.1 | done |
-| 🥈 | Hitstop | 2.1 | done |
-| 🥈 | Débris (permanence) | 2.2 | done |
-| 🥈 | Invincibilité qui clignote | 2.2 | done |
-| 🥈 | Pop d'apparition, squash & stretch | 2.3 | done |
-| 🥇 | Ralenti de game over, panneau qui rebondit | 2.3 | done |
-| 🥇 | Recul du vaisseau à chaque tir (le sprite recule puis revient) | Libre | done |
-| 🥇 | Score flottant (« +100 ») qui monte et disparaît à la position de l'ennemi | Libre | done |
-| 🥇 | Traînée derrière les tirs (`Line2D` ou particules) | Libre | done |
-| 🥇 | Shake plus doux avec `FastNoiseLite` au lieu de `randf_range` | Libre | done |
-| 🥇 | Le fond défile plus vite quand la difficulté monte | Libre | done |
-| 🥇 | Vibration dosée selon l'événement (tir, coup, mort) | Libre | done |
-|  | Déplacement vertical  |  | done |
-|  | Le nombre d'armes qui augmente quand la difficulté monte |  | done |
-|  | La vitesse d'apparitions des nouveaux ennemis qui augmente quand la difficulté monte |  | done |
-|  | PV flottant (-1 +vaisseau) qui monte et disparaît quand on perd une vie|  | done |
-|  | Annonce de palier (ex "NIVEAU MOYEN !") qui pop avec un shake |  | done |
-|  | Bonus à ramasser (soin, bouclier, tir rapide) lâchés par les ennemis |  | done |
-|  | Écran titre avec Jouer et Quitter |  | done
-|  | Menu pause (Reprendre, Menu, Quitter) avec bouton II et touche Échap |  | done |
+| 🥉 | Flash blanc à l'impact | 1.4 | done ✅ |
+| 🥉 | Son de tir avec pitch aléatoire | 1.3 | done ✅ |
+| 🥉 | Explosion et étincelles d'impact | 1.4 | done ✅ |
+| 🥉 | Score qui punch, flash rouge au dégât | 1.5 | done ✅ |
+| 🥈 | Screen shake par trauma | 2.1 | done ✅ |
+| 🥈 | Hitstop | 2.1 | done ✅ |
+| 🥈 | Débris (permanence) | 2.2 | done ✅ |
+| 🥈 | Invincibilité qui clignote | 2.2 | done ✅ |
+| 🥈 | Pop d'apparition, squash & stretch | 2.3 | done ✅ |
+| 🥇 | Ralenti de game over, panneau qui rebondit | 2.3 | done ✅ |
+| 🥇 | Recul du vaisseau à chaque tir (le sprite recule puis revient) | Libre | done ✅ |
+| 🥇 | Score flottant (« +100 ») qui monte et disparaît à la position de l'ennemi | Libre | done ✅ |
+| 🥇 | Traînée derrière les tirs (`Line2D` ou particules) | Libre | done ✅ |
+| 🥇 | Shake plus doux avec `FastNoiseLite` au lieu de `randf_range` | Libre | done ✅ |
+| 🥇 | Le fond défile plus vite quand la difficulté monte | Libre | done ✅ |
+| 🥇 | Vibration dosée selon l'événement (tir, coup, mort) | Libre | done ✅ |
+|  | Déplacement vertical  |  | done ✅ |
+|  | Le nombre d'armes qui augmente quand la difficulté monte |  | done ✅ |
+|  | La vitesse d'apparitions des nouveaux ennemis qui augmente quand la difficulté monte |  | done ✅ |
+|  | PV flottant (-1 +vaisseau) qui monte et disparaît quand on perd une vie|  | done ✅ |
+|  | Annonce de palier (ex "NIVEAU MOYEN !") qui pop avec un shake |  | done ✅ |
+|  | Bonus à ramasser (soin, bouclier, tir rapide) lâchés par les ennemis |  | done ✅ |
+|  | Écran titre avec Jouer et Quitter |  | done ✅ |
+|  | Menu pause (Reprendre, Menu, Quitter) avec bouton II et touche Échap |  | done ✅ |
 
 </div>
 
@@ -538,6 +538,6 @@ Piochez librement. Plus vous montez, plus ça rapporte. Remplissez la colonne **
 
 # 3. 📋 Votre rendu (à compléter dans ce README)
 
-- **Nom / Prénom** : …
+- **Nom / Prénom** : Bulle Céleste
 - **Vidéo avant / après** : déposez vos deux vidéos ou GIF dans `Rendu/` et affichez-les ici.
 - **Ma carte de juice** : dans la colonne **Fait** de la [carte de juice](#24-carte-de-juice), mettez ✅ si vous l'avez fait, ❌ sinon (copiez-collez l'emoji). Pour chaque ✅, indiquez ici où (script, fonction).
