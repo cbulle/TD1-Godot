@@ -27,12 +27,10 @@ var type: Type = Type.HEAL
 var sprite: Sprite2D
 
 func _ready() -> void:
-	# Layer 4 (le bonus), il détecte le layer 1 (le joueur)
 	collision_layer = 8
 	collision_mask = 1
 	type = _pick_type()
 
-	# Le sprite et la zone de ramassage sont créés ici, pas besoin de les ajouter à la main
 	sprite = Sprite2D.new()
 	sprite.texture = _get_texture()
 	add_child(sprite)
@@ -45,7 +43,6 @@ func _ready() -> void:
 
 	area_entered.connect(_on_area_entered)
 
-	# Pop d'apparition, puis pulsation en boucle
 	scale = Vector2.ZERO
 	var pop_tween: Tween = create_tween()
 	pop_tween.tween_property(self, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -73,7 +70,6 @@ func _get_texture() -> Texture2D:
 		_:
 			return rapid_fire_texture
 
-# Si tu n'as pas mis de texture, on dessine un rond de couleur à la place
 func _draw() -> void:
 	if sprite and sprite.texture == null:
 		draw_circle(Vector2.ZERO, pickup_radius * 0.8, COLORS[type])
